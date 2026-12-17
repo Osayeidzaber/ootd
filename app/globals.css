@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* OOTD Cross Borders — Warm Obsidian, Bone Parchment & Champagne Gold editorial system */
+@theme {
+  --color-ink: #f5f1ea;
+  --color-void: #0b0a09;
+  --color-ash: #9a9186;
+  --color-panel: #151311;
+  --color-raise: #1f1c18;
+  --color-gold: #c8a97e;
+  --color-iris: #c8a97e;
+  --color-few: #d97757;
+
+  --font-sans: var(--f-sans), system-ui, sans-serif;
+  --font-serif: var(--f-serif), Georgia, serif;
+  --font-mono: var(--f-mono), ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --text-display: clamp(2.6rem, 6.5vw, 5.75rem);
+  --text-display--line-height: 1.0;
+  --text-display--letter-spacing: -0.03em;
+  --text-title: clamp(1.75rem, 3.2vw, 2.75rem);
+  --text-title--line-height: 1.06;
+  --text-title--letter-spacing: -0.025em;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.45;
+}
+
+html {
+  background: #0b0a09;
+  color-scheme: dark;
+  overflow-x: clip;
+  scrollbar-color: #332d26 transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  font-size: var(--text-body);
+  background-color: #0b0a09;
+  background-image:
+    radial-gradient(60% 45% at 85% 8%, rgba(200, 169, 126, 0.08) 0%, transparent 70%),
+    radial-gradient(50% 40% at 10% 60%, rgba(200, 169, 126, 0.04) 0%, transparent 70%);
+}
+::selection { background: #c8a97e; color: #0b0a09; }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; border-radius: 6px; }
+a, button, label, summary, [role="tab"], [role="menuitem"] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+img { -webkit-user-drag: none; }
+
+/* Warm parchment cutout paper badge for the authentic OOTD logo */
+.paper-badge {
+  background: #f5f3ee;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+/* Editorial surface panel */
+.wash {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(31, 28, 24, 0.9) 0%, rgba(16, 14, 12, 0.96) 100%);
+  border: 1px solid rgba(245, 241, 234, 0.1);
+  box-shadow: 0 28px 70px -30px rgba(0, 0, 0, 0.9);
+}
+
+/* CLOSED stamp */
+@keyframes stamp {
+  0% { opacity: 0; transform: rotate(-10deg) scale(1.7); }
+  60% { opacity: 1; transform: rotate(-10deg) scale(0.95); }
+  100% { opacity: 1; transform: rotate(-10deg) scale(1); }
+}
+.stamp { animation: stamp 520ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+.shadow-deep { box-shadow: 0 32px 72px -28px rgba(0, 0, 0, 0.9), 0 8px 24px -12px rgba(200, 169, 126, 0.14); }
+.shadow-deep-sm { box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.85); }
+
+@utility glass {
+  background: linear-gradient(180deg, rgba(245, 241, 234, 0.07) 0%, rgba(245, 241, 234, 0.025) 100%);
+  border: 1px solid rgba(245, 241, 234, 0.11);
+  box-shadow: inset 0 1px 0 rgba(245, 241, 234, 0.12), 0 20px 50px -24px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+}
+@utility glass-menu {
+  background: linear-gradient(180deg, rgba(26, 23, 20, 0.95) 0%, rgba(14, 12, 11, 0.98) 100%);
+}
+
+.press { transition: transform 160ms var(--ease-out), background-color 150ms, border-color 150ms, color 150ms; }
+.press:active { transform: scale(0.97); }
+
+@keyframes pulse { 0% { transform: scale(1); } 35% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.bag-pulse { animation: pulse 420ms var(--ease-out); }
+
+@keyframes pop { from { opacity: 0; transform: translateY(-6px) scale(0.97); } to { opacity: 1; transform: none; } }
+.pop { animation: pop 200ms var(--ease-out) both; transform-origin: top; }
+
+
+.skeleton { background: linear-gradient(100deg, #151311 30%, #24201b 50%, #151311 70%) 0 0 / 300% 100%; animation: sheen 1.4s ease-in-out infinite; }
+@keyframes sheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation: none !important; }
+}
