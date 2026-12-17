@@ -63,7 +63,7 @@ export function ProductTabs() {
           );
         })}
       </div>
-      <div id={`panel-${current.id}`} role="tabpanel" aria-labelledby={`tab-${current.id}`} className="mt-4 text-small leading-relaxed text-ink/80">
+      <div key={current.id} id={`panel-${current.id}`} role="tabpanel" aria-labelledby={`tab-${current.id}`} className="pop mt-4 text-small leading-relaxed text-ink/80">
         {current.body}
       </div>
     </div>

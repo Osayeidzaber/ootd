@@ -3,6 +3,7 @@ import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/g
 import { CartProvider } from "@/components/cart";
 import { Header, Footer } from "@/components/chrome";
 import { Preloader } from "@/components/preloader";
+import { Sparks } from "@/components/motion";
 import "./globals.css";
 
 const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--f-sans" });
@@ -30,12 +31,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <CartProvider>
-          <Preloader />
-          <Header />
-          <main id="main-content">{children}</main>
-          <Footer />
-        </CartProvider>
+        <Sparks>
+          <CartProvider>
+            <Preloader />
+            <Header />
+            <main id="main-content">{children}</main>
+            <Footer />
+          </CartProvider>
+        </Sparks>
       </body>
     </html>
   );

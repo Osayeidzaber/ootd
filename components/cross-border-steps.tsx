@@ -28,7 +28,7 @@ export function CrossBorderSteps() {
   const [zone, setZone] = useState<"dhaka" | "outside">("dhaka");
 
   return (
-    <section id="preorder" className="mx-auto max-w-7xl scroll-mt-24 px-5 pt-28 sm:px-6">
+    <section id="preorder" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-12 sm:px-6">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-start">
         {/* Left boarding-pass summary & flattened delivery estimator (no nested bordered card) */}
         <div className="rounded-[1.5rem] border border-black/12 bg-panel p-6 sm:p-8">

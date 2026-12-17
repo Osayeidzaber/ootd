@@ -14,7 +14,8 @@ export const IG_EXTRAS = "https://www.instagram.com/ootd.extrass_/";
 
 const nav: [string, string][] = [
   ["/shop", "Shop"],
-  ["/#preorder", "Preorder"],
+  ["/lookbook", "Lookbook"],
+  ["/preorder", "Preorder"],
 ];
 
 export function BrandLogo() {
@@ -133,7 +134,7 @@ export function Header() {
                     {c}
                   </Link>
                 ))}
-                <Link href="/#preorder" onClick={closeMenu} className="mt-2 border-t border-black/8 pt-4 text-body text-ash hover:text-ink">
+                <Link href="/preorder" onClick={closeMenu} className="mt-2 border-t border-black/8 pt-4 text-body text-ash hover:text-ink">
                   Preorder info
                 </Link>
                 <a href={IG} target="_blank" rel="noreferrer" className="py-2 text-body text-ash hover:text-ink">

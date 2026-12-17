@@ -131,7 +131,7 @@ export function HighlightsStrip() {
   };
 
   return (
-    <section id="highlights" className="mx-auto max-w-7xl scroll-mt-24 px-5 pt-16 sm:px-6">
+    <section id="highlights" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-16 sm:px-6">
       <div className="rounded-2xl border border-black/10 bg-panel/75 p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div>
@@ -151,8 +151,8 @@ export function HighlightsStrip() {
                 onClick={() => openHighlight(h.id)}
                 className="group flex flex-col items-center gap-2 text-center"
               >
-                <span className="relative grid size-20 place-items-center rounded-full bg-gradient-to-tr from-gold via-ink/70 to-gold/40 p-[2.5px] transition-transform duration-300 group-hover:scale-105">
-                  <span className="relative size-full overflow-hidden rounded-full border-2 border-void bg-panel">
+                <span className="relative grid size-20 place-items-center rounded-2xl bg-gradient-to-tr from-gold via-ink/70 to-gold/40 p-[2.5px] transition-transform duration-300 group-hover:scale-105">
+                  <span className="relative size-full overflow-hidden rounded-[0.9rem] border-2 border-void bg-panel">
                     <Image src={h.thumb} alt={h.title} fill sizes="80px" className="object-cover" />
                   </span>
                 </span>
