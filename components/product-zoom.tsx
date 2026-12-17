@@ -9,13 +9,11 @@ export function ProductZoom({
   src,
   alt,
   pos,
-  statusText,
   isOut,
 }: {
   src: string;
   alt: string;
   pos?: string;
-  statusText: string;
   isOut: boolean;
 }) {
   const [open, setOpen] = useState(false);
@@ -36,7 +34,7 @@ export function ProductZoom({
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`Inspect ${alt} full screen`}
-        className="group relative block aspect-[3/4] w-full cursor-zoom-in overflow-hidden rounded-[1.5rem] border border-white/12 bg-panel text-left shadow-deep"
+        className="group relative block aspect-[3/4] w-full cursor-zoom-in overflow-hidden bg-raise text-left"
       >
         <Img
           src={src}
@@ -47,17 +45,6 @@ export function ProductZoom({
           sizes="(min-width:1024px) 48vw, 100vw"
           className={`object-cover transition-transform duration-500 group-hover:scale-[1.02] ${isOut ? "opacity-50 grayscale" : ""}`}
         />
-        <div className="absolute inset-x-4 top-4 flex items-center justify-between">
-          <span className="rounded-md bg-void/85 px-3 py-1 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-gold backdrop-blur-md">
-            {statusText}
-          </span>
-          <span className="paper-badge inline-flex items-center rounded-md px-2 py-1">
-            <Image src="/brand/logo-mark.png" alt="OOTD" width={48} height={20} className="h-3.5 w-auto object-contain" />
-          </span>
-        </div>
-        <span className="absolute bottom-4 right-4 rounded-lg bg-void/85 px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink backdrop-blur-md">
-          Inspect ⊕
-        </span>
       </button>
 
       <AnimatePresence>
@@ -67,7 +54,7 @@ export function ProductZoom({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={close}
-            className="fixed inset-0 z-50 grid place-items-center bg-black/90 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 grid place-items-center bg-black/85 p-4 backdrop-blur-sm"
           >
             <div
               ref={dialogRef}
@@ -75,23 +62,23 @@ export function ProductZoom({
               aria-modal="true"
               aria-label={`Full-size preview of ${alt}`}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex h-[86vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel"
+              className="relative flex h-[86vh] w-full max-w-3xl flex-col overflow-hidden bg-panel"
             >
-              <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
+              <div className="flex items-center justify-between border-b border-black/10 px-4 py-2">
                 <button
                   type="button"
                   onClick={() => setZoomed((z) => !z)}
                   aria-pressed={zoomed}
-                  className="min-h-11 rounded-xl border border-white/15 bg-void px-3.5 font-mono text-[0.74rem] uppercase tracking-[0.1em] text-ink hover:border-gold hover:text-gold"
+                  className="min-h-11 px-2 text-small text-ink hover:opacity-70"
                 >
-                  {zoomed ? "1× Fit" : "2× Zoom"}
+                  {zoomed ? "Fit" : "Zoom 2×"}
                 </button>
                 <button
                   ref={closeRef}
                   type="button"
                   onClick={close}
-                  aria-label="Close zoom preview"
-                  className="grid size-11 place-items-center rounded-xl bg-void text-small text-ink hover:bg-gold hover:text-void"
+                  aria-label="Close preview"
+                  className="grid size-11 place-items-center text-small text-ink hover:opacity-70"
                 >
                   ✕
                 </button>

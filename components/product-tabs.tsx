@@ -40,8 +40,8 @@ export function ProductTabs() {
   };
 
   return (
-    <div className="mt-8 rounded-2xl border border-white/10 bg-panel/80 p-5">
-      <div role="tablist" aria-label="Product details" onKeyDown={onKeyDown} className="flex flex-wrap gap-1.5 border-b border-white/10 pb-3.5">
+    <div className="mt-8 rounded-2xl border border-black/10 bg-panel/80 p-5">
+      <div role="tablist" aria-label="Product details" onKeyDown={onKeyDown} className="flex flex-wrap gap-1.5 border-b border-black/10 pb-3.5">
         {tabs.map((t) => {
           const isSelected = active === t.id;
           return (
@@ -55,7 +55,7 @@ export function ProductTabs() {
               tabIndex={isSelected ? 0 : -1}
               onClick={() => setActive(t.id)}
               className={`press min-h-11 rounded-lg px-3 py-2 font-mono text-[0.72rem] uppercase tracking-[0.1em] transition-colors ${
-                isSelected ? "bg-gold font-semibold text-void" : "text-ash hover:bg-white/5 hover:text-ink"
+                isSelected ? "bg-gold font-semibold text-void" : "text-ash hover:bg-black/5 hover:text-ink"
               }`}
             >
               {t.label}

@@ -26,7 +26,7 @@ const emptyDraft: Draft = { name: "", phone: "", ig: "", address: "", zone: "dha
 
 const fieldClass = (hasError?: boolean) =>
   `w-full rounded-xl border bg-void/85 px-4 py-3 text-small text-ink placeholder:text-ash focus:outline-none ${
-    hasError ? "border-few focus:border-few" : "border-white/15 focus:border-gold/70"
+    hasError ? "border-few focus:border-few" : "border-black/15 focus:border-black/60"
   }`;
 
 function normalizeBdPhone(raw: string) {
@@ -180,7 +180,7 @@ export default function CartPage() {
         <li key={t} aria-current={activeStep === i ? "step" : undefined} className="flex items-center gap-2">
           <span className={activeStep === i ? "font-semibold text-gold" : i < activeStep ? "text-ink" : "text-ash"}>{t}</span>
           {i < 1 && (
-            <span aria-hidden className="text-white/25">
+            <span aria-hidden className="text-black/25">
               →
             </span>
           )}
@@ -192,16 +192,16 @@ export default function CartPage() {
   if (slip) {
     const slipText = formatSlipText(slip);
     return (
-      <section className="mx-auto max-w-3xl px-5 pt-28 sm:px-6 md:pt-32">
-        <div className="border-b border-white/10 pb-6">
+      <section className="mx-auto max-w-3xl px-5 pt-12 sm:px-6 md:pt-16">
+        <div className="border-b border-black/10 pb-6">
           <h1 className="font-serif text-[clamp(2.2rem,5vw,3.5rem)] leading-tight text-ink">
             Air-Cargo Order Slip <span className="italic text-gold">ready.</span>
           </h1>
           {Stepper}
         </div>
 
-        <div className="mt-8 rounded-[1.5rem] border border-gold/30 bg-panel p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-white/15 pb-4 font-mono text-[0.74rem] uppercase tracking-[0.14em]">
+        <div className="mt-8 rounded-[1.5rem] border border-black/20 bg-panel p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-black/15 pb-4 font-mono text-[0.74rem] uppercase tracking-[0.14em]">
             <span className="text-gold">REF: {slip.code}</span>
             <span className="text-ash">{slip.createdAt} · GLOBAL ✈ DAC</span>
           </div>
@@ -212,7 +212,7 @@ export default function CartPage() {
           </p>
 
           {/* Itemized order summary */}
-          <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
+          <ul className="mt-6 divide-y divide-black/10 border-y border-black/10">
             {slip.items.map((item) => (
               <li key={`${item.slug}-${item.size}-${item.variant ?? ""}`} className="flex items-center justify-between gap-4 py-3 text-small">
                 <div>
@@ -245,7 +245,7 @@ export default function CartPage() {
             </div>
           </dl>
 
-          <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4 font-mono">
+          <div className="mt-5 flex items-center justify-between border-t border-black/10 pt-4 font-mono">
             <span className="text-small uppercase tracking-[0.12em] text-ash">Total (incl. {taka(slip.delivery)} courier)</span>
             <span className="text-lead font-bold tabular-nums text-gold">{taka(slip.total)}</span>
           </div>
@@ -254,7 +254,7 @@ export default function CartPage() {
             <button
               type="button"
               onClick={handleCopySlip}
-              className="press min-h-12 rounded-xl bg-ink px-5 py-3.5 font-mono text-[0.76rem] font-semibold uppercase tracking-[0.12em] text-void hover:bg-gold"
+              className="press min-h-12 rounded-xl bg-ink px-5 py-3.5 font-mono text-[0.76rem] font-semibold uppercase tracking-[0.12em] text-void hover:bg-black/80"
             >
               {copyState === "copied" ? "✓ Order Slip Copied" : "1. Copy Order Slip"}
             </button>
@@ -262,7 +262,7 @@ export default function CartPage() {
               href={IG_DM}
               target="_blank"
               rel="noreferrer"
-              className="press inline-flex min-h-12 items-center justify-center rounded-xl border border-gold/50 bg-gold/10 px-5 py-3.5 font-mono text-[0.76rem] font-semibold uppercase tracking-[0.12em] text-gold hover:bg-gold hover:text-void"
+              className="press inline-flex min-h-12 items-center justify-center rounded-xl border border-black/30 bg-black/5 px-5 py-3.5 font-mono text-[0.76rem] font-semibold uppercase tracking-[0.12em] text-gold hover:bg-black/80 hover:text-void"
             >
               2. Paste in IG DM ↗
             </a>
@@ -275,7 +275,7 @@ export default function CartPage() {
                 Your browser blocked automatic copying — tap and copy the text box below instead:
               </p>
             )}
-            <details open={copyState === "failed"} className="rounded-xl border border-white/10 bg-void/70 p-3">
+            <details open={copyState === "failed"} className="rounded-xl border border-black/10 bg-void/70 p-3">
               <summary className="cursor-pointer font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ash hover:text-ink">
                 View raw copyable text
               </summary>
@@ -285,12 +285,12 @@ export default function CartPage() {
                 rows={8}
                 value={slipText}
                 onFocus={(e) => e.currentTarget.select()}
-                className="mt-2.5 w-full rounded-lg border border-white/10 bg-panel p-3 font-mono text-[0.74rem] text-ink/90 focus:border-gold focus:outline-none"
+                className="mt-2.5 w-full rounded-lg border border-black/10 bg-panel p-3 font-mono text-[0.74rem] text-ink/90 focus:border-gold focus:outline-none"
               />
             </details>
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-small">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-4 text-small">
             <button
               type="button"
               onClick={handleEditOrder}
@@ -313,8 +313,8 @@ export default function CartPage() {
   }
 
   return (
-    <section className="mx-auto max-w-7xl px-5 pt-28 sm:px-6 md:pt-32">
-      <div className="border-b border-white/10 pb-6">
+    <section className="mx-auto max-w-6xl px-5 pt-12 sm:px-6 md:pt-16">
+      <div className="border-b border-black/10 pb-6">
         <h1 className="font-serif text-[clamp(2.5rem,5vw,4rem)] leading-none text-ink">Preorder Bag</h1>
         {Stepper}
       </div>
@@ -326,12 +326,12 @@ export default function CartPage() {
           ))}
         </div>
       ) : items.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-white/10 bg-panel p-12 text-center">
+        <div className="mt-10 rounded-2xl border border-black/10 bg-panel p-12 text-center">
           <p className="font-serif text-[1.8rem] text-ink">Your preorder bag is empty.</p>
           <p className="mt-2 text-small text-ash">Explore our latest cross-border drops to reserve your pieces.</p>
           <Link
             href="/shop"
-            className="press mt-6 inline-flex min-h-12 items-center whitespace-nowrap rounded-xl bg-ink px-6 py-3.5 font-mono text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-void hover:bg-gold"
+            className="press mt-6 inline-flex min-h-12 items-center whitespace-nowrap rounded-xl bg-ink px-6 py-3.5 font-mono text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-void hover:bg-black/80"
           >
             Explore Collection →
           </Link>
@@ -345,7 +345,7 @@ export default function CartPage() {
         <div className="mt-10 grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
           <ul className="space-y-3">
             {items.map((x) => (
-              <li key={`${x.slug}-${x.size}-${x.variant ?? ""}`} className="flex gap-4 rounded-2xl border border-white/10 bg-panel p-3.5">
+              <li key={`${x.slug}-${x.size}-${x.variant ?? ""}`} className="flex gap-4 rounded-2xl border border-black/10 bg-panel p-3.5">
                 <Link href={`/product/${x.slug}`} className="relative aspect-[3/4] w-24 shrink-0 overflow-hidden rounded-xl sm:w-28">
                   <Img src={x.p.image} alt={x.p.name} fill sizes="112px" className="object-cover" />
                 </Link>
@@ -363,12 +363,12 @@ export default function CartPage() {
                     <p className="shrink-0 font-mono text-small font-bold tabular-nums text-ink">{taka(x.p.price * x.qty)}</p>
                   </div>
                   <div className="mt-auto flex items-center justify-between gap-3 pt-3">
-                    <div className="inline-flex items-center gap-1 rounded-xl border border-white/12 bg-void p-1 font-mono text-[0.8rem]">
+                    <div className="inline-flex items-center gap-1 rounded-xl border border-black/12 bg-void p-1 font-mono text-[0.8rem]">
                       <button
                         type="button"
                         aria-label={`Decrease quantity for ${x.p.name}`}
                         onClick={() => setQty(x.i, x.qty - 1)}
-                        className="grid size-11 place-items-center rounded-lg hover:bg-white/10"
+                        className="grid size-11 place-items-center rounded-lg hover:bg-black/10"
                       >
                         −
                       </button>
@@ -377,7 +377,7 @@ export default function CartPage() {
                         type="button"
                         aria-label={`Increase quantity for ${x.p.name}`}
                         onClick={() => setQty(x.i, x.qty + 1)}
-                        className="grid size-11 place-items-center rounded-lg hover:bg-white/10"
+                        className="grid size-11 place-items-center rounded-lg hover:bg-black/10"
                       >
                         +
                       </button>
@@ -394,7 +394,7 @@ export default function CartPage() {
               </li>
             ))}
             {removed && (
-              <li className="pop flex items-center justify-between rounded-2xl border border-dashed border-gold/35 px-5 py-3 font-mono text-[0.75rem] text-ash">
+              <li className="pop flex items-center justify-between rounded-2xl border border-dashed border-black/20 px-5 py-3 font-mono text-[0.75rem] text-ash">
                 <span>
                   Removed {bySlug(removed.line.slug)?.name}
                   {removedCount > 1 ? ` (+${removedCount - 1} more)` : ""}
@@ -409,9 +409,9 @@ export default function CartPage() {
           <form
             noValidate
             onSubmit={handleSubmit}
-            className="h-fit space-y-4 rounded-[1.5rem] border border-white/12 bg-panel p-6 lg:sticky lg:top-24"
+            className="h-fit space-y-4 rounded-[1.5rem] border border-black/12 bg-panel p-6 lg:sticky lg:top-24"
           >
-            <div className="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-[0.72rem] uppercase tracking-[0.14em]">
+            <div className="flex items-center justify-between border-b border-black/10 pb-3 font-mono text-[0.72rem] uppercase tracking-[0.14em]">
               <span className="text-gold">Preorder Dispatch Sheet</span>
               <span className="text-ash">BD 🇧🇩</span>
             </div>
@@ -532,7 +532,7 @@ export default function CartPage() {
             </fieldset>
 
             {/* Honest per-batch policy matching PRODUCT.md (F1) */}
-            <div className="border-t border-dashed border-white/15 pt-4 text-[0.82rem] leading-relaxed text-ink/80">
+            <div className="border-t border-dashed border-black/15 pt-4 text-[0.82rem] leading-relaxed text-ink/80">
               <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-gold">Preorder Terms</p>
               <ul className="mt-2 space-y-1 text-ash">
                 <li>• No payment is charged on this website.</li>
@@ -541,7 +541,7 @@ export default function CartPage() {
               </ul>
             </div>
 
-            <dl className="space-y-2 border-t border-white/10 pt-4 font-mono text-[0.78rem]">
+            <dl className="space-y-2 border-t border-black/10 pt-4 font-mono text-[0.78rem]">
               <div className="flex justify-between">
                 <dt className="text-ash">Subtotal</dt>
                 <dd className="tabular-nums">{taka(subtotal)}</dd>
@@ -558,7 +558,7 @@ export default function CartPage() {
 
             <button
               type="submit"
-              className="press min-h-12 w-full whitespace-nowrap rounded-xl bg-ink px-4 py-4 font-mono text-[0.76rem] font-semibold uppercase tracking-[0.12em] text-void hover:bg-gold"
+              className="press min-h-12 w-full whitespace-nowrap rounded-xl bg-ink px-4 py-4 font-mono text-[0.76rem] font-semibold uppercase tracking-[0.12em] text-void hover:bg-black/80"
             >
               Generate Order Slip →
             </button>

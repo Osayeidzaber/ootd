@@ -71,7 +71,7 @@ export function SizeChartButton({ product }: { product: Product }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="min-h-11 px-1 font-mono text-[0.74rem] uppercase tracking-[0.12em] text-gold underline decoration-gold/40 underline-offset-4 hover:text-ink"
+        className="min-h-11 px-1 font-mono text-[0.74rem] uppercase tracking-[0.12em] text-gold underline decoration-black/35 underline-offset-4 hover:text-ink"
       >
         Size guide
       </button>
@@ -94,9 +94,9 @@ export function SizeChartButton({ product }: { product: Product }) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg rounded-[1.5rem] border border-white/15 bg-panel p-6 shadow-deep"
+              className="w-full max-w-lg rounded-[1.5rem] border border-black/15 bg-panel p-6 shadow-deep"
             >
-              <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+              <div className="flex items-start justify-between gap-4 border-b border-black/10 pb-4">
                 <div>
                   <h3 id="size-chart-title" className="font-serif text-[1.75rem] leading-tight text-ink">
                     {product.name}
@@ -110,7 +110,7 @@ export function SizeChartButton({ product }: { product: Product }) {
                   type="button"
                   onClick={close}
                   aria-label="Close size guide"
-                  className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/10 text-small hover:bg-white/20"
+                  className="grid size-11 shrink-0 place-items-center rounded-xl bg-black/8 text-small hover:bg-black/20"
                 >
                   ✕
                 </button>
@@ -119,7 +119,7 @@ export function SizeChartButton({ product }: { product: Product }) {
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full text-left font-mono text-[0.78rem]">
                   <thead>
-                    <tr className="border-b border-white/10 text-ash">
+                    <tr className="border-b border-black/10 text-ash">
                       {table.headers.map((h) => (
                         <th key={h} className="py-2.5 pr-3 font-medium">
                           {h}
@@ -127,7 +127,7 @@ export function SizeChartButton({ product }: { product: Product }) {
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/8">
+                  <tbody className="divide-y divide-black/8">
                     {table.rows.map((r) => (
                       <tr key={r[0]}>
                         {r.map((cell, idx) => (
@@ -143,19 +143,19 @@ export function SizeChartButton({ product }: { product: Product }) {
 
               <p className="mt-4 text-small text-ink/80">{product.fitNote}</p>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-4">
                 <a
                   href={IG_DM}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-11 items-center rounded-xl bg-ink px-4 py-2.5 font-mono text-[0.74rem] font-semibold uppercase tracking-[0.1em] text-void hover:bg-gold"
+                  className="inline-flex min-h-11 items-center rounded-xl bg-ink px-4 py-2.5 font-mono text-[0.74rem] font-semibold uppercase tracking-[0.1em] text-void hover:bg-black/80"
                 >
                   Ask sizing help on DM ↗
                 </a>
                 <button
                   type="button"
                   onClick={close}
-                  className="min-h-11 rounded-xl border border-white/15 px-4 py-2.5 font-mono text-[0.74rem] uppercase tracking-[0.1em] text-ink/80 hover:text-ink"
+                  className="min-h-11 rounded-xl border border-black/15 px-4 py-2.5 font-mono text-[0.74rem] uppercase tracking-[0.1em] text-ink/80 hover:text-ink"
                 >
                   Close
                 </button>

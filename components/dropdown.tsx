@@ -44,4 +44,4 @@ export function Dropdown({ label, children, align = "left", className = "" }: {
   );
 }
 
-export const itemClass = "flex w-full items-center justify-between gap-6 rounded-xl px-3 py-2.5 text-left text-small text-ink/80 transition-colors hover:bg-white/10 hover:text-ink";
+export const itemClass = "flex w-full items-center justify-between gap-6 rounded-xl px-3 py-2.5 text-left text-small text-ink/80 transition-colors hover:bg-black/10 hover:text-ink";

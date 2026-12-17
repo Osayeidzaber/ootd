@@ -2,10 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddForm } from "@/components/add-form";
 import { ProductCard } from "@/components/product-card";
-import { ProductTabs } from "@/components/product-tabs";
 import { ProductZoom } from "@/components/product-zoom";
-import { Rise } from "@/components/motion";
-import { bySlug, products, statusLabel, taka } from "@/lib/products";
+import { IG_DM } from "@/components/chrome";
+import { bySlug, products, taka } from "@/lib/products";
 
 export const instant = false;
 export const generateStaticParams = () => products.map((p) => ({ slug: p.slug }));
@@ -21,91 +20,55 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const more = products
     .filter((x) => x.slug !== p.slug)
     .sort((a) => (a.category === p.category ? -1 : 1))
-    .slice(0, 4);
+    .slice(0, 3);
 
   return (
-    <div className="mx-auto max-w-7xl px-5 pb-24 pt-28 sm:px-6 sm:pb-8 md:pt-32">
-      {/* Architectural breadcrumb + batch bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 font-mono text-[0.74rem] uppercase tracking-[0.14em] text-ash">
-        <nav aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-ink">
-            Home
-          </Link>
-          <span className="mx-2">/</span>
-          <Link href="/shop" className="hover:text-ink">
-            Collection
-          </Link>
-          <span className="mx-2">/</span>
-          <Link href={`/shop?c=${p.category}`} className="text-gold hover:underline">
-            {p.category}
-          </Link>
-        </nav>
-        <span>OOTD · CROSS-BORDER PREORDER ✈️</span>
-      </div>
+    <div className="mx-auto max-w-6xl px-5 pb-16 pt-10 sm:px-6 md:pt-14">
+      <nav aria-label="Breadcrumb" className="text-small text-ash">
+        <Link href="/shop" className="hover:text-ink">
+          Shop
+        </Link>
+        <span className="mx-2">/</span>
+        <Link href={`/shop?c=${p.category}`} className="hover:text-ink">
+          {p.category}
+        </Link>
+      </nav>
 
-      {/* Editorial Split Studio Layout */}
-      <div className="mt-8 grid gap-10 lg:grid-cols-[1.08fr_1fr] lg:gap-14">
-        {/* Left: Interactive Zoom Studio Frame + Trust Bar */}
-        <div className="lg:sticky lg:top-24 lg:self-start">
-          <ProductZoom src={p.image} alt={p.name} pos={p.pos} statusText={statusLabel[p.status]} isOut={p.status === "out"} />
-
-          <div className="mt-4 grid grid-cols-3 gap-2.5 text-center font-mono text-[0.72rem] uppercase tracking-[0.1em]">
-            <div className="rounded-xl border border-white/10 bg-panel px-2 py-3 text-ink/85">In-Hand QC ✓</div>
-            <div className="rounded-xl border border-white/10 bg-panel px-2 py-3 text-gold">Air Freight ✈️</div>
-            <div className="rounded-xl border border-white/10 bg-panel px-2 py-3 text-ink/85">All BD Delivery 🇧🇩</div>
-          </div>
+      <div className="mt-8 grid gap-10 md:grid-cols-[1.05fr_1fr] md:gap-16">
+        <div className="md:sticky md:top-24 md:self-start">
+          <ProductZoom src={p.image} alt={p.name} pos={p.pos} isOut={p.status === "out"} />
         </div>
 
-        {/* Right: Atelier Preorder Order Sheet */}
-        <div className="min-w-0">
-          <h1 className="text-balance font-serif text-[clamp(2.2rem,4.2vw,3.5rem)] leading-[1.04] text-ink">{p.name}</h1>
+        <div className="min-w-0 md:pt-2">
+          <h1 className="text-balance font-serif text-[clamp(2rem,3.8vw,3rem)] leading-[1.05] text-ink">{p.name}</h1>
+          <p className="mt-2 text-lead tabular-nums text-ash">{taka(p.price)}</p>
+          <p className="mt-5 max-w-[46ch] text-pretty text-body text-ink/80">{p.note}</p>
 
-          <div className="mt-3 flex flex-wrap items-center gap-3">
-            <p className="font-mono text-[1.75rem] font-bold tabular-nums text-ink">{taka(p.price)}</p>
-            <span className="rounded-md border border-gold/30 bg-gold/10 px-2.5 py-1 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-gold">
-              Preorder · 14–21 Days
-            </span>
-          </div>
+          <p className="mt-4 text-small text-ash">
+            {p.fit.map(([, v]) => v).join(" · ")}
+          </p>
 
-          <p className="mt-5 max-w-[52ch] text-pretty text-body leading-relaxed text-ink/80">{p.note}</p>
-
-          {/* Real Garment Spec Matrix */}
-          <dl className="mt-6 grid grid-cols-3 gap-2.5">
-            {p.fit.map(([k, v], i) => (
-              <Rise key={k} i={i}>
-                <div className="rounded-xl border border-white/10 bg-panel px-3.5 py-3">
-                  <dt className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ash">{k}</dt>
-                  <dd className="mt-1 text-small font-semibold text-ink">{v}</dd>
-                </div>
-              </Rise>
-            ))}
-          </dl>
-
-          {/* Size selector + Piece-accurate Size Chart Modal + Dual CTA */}
-          <div className="mt-8 border-t border-white/10 pt-7">
+          <div className="mt-8 border-t border-black/10 pt-7">
             <AddForm p={p} />
           </div>
 
-          {/* Tabbed Details Panel (Payment & Policy / Timeline / Sizing / BD Delivery) */}
-          <ProductTabs />
+          <div className="mt-10 space-y-2 border-t border-black/10 pt-6 text-small text-ash">
+            <p>Preorder based · typically 14–21 days to Dhaka.</p>
+            <p>Payment &amp; batch terms confirmed via Instagram DM. Delivery ৳80 Dhaka / ৳150 outside.</p>
+            <p className="pt-1">
+              <a href={IG_DM} target="_blank" rel="noreferrer" className="text-ink underline underline-offset-4 hover:opacity-70">
+                DM @ootd.cross_borders for sizing help ↗
+              </a>
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* Related Drops */}
-      <section className="mt-28 border-t border-white/10 pt-14">
-        <div className="flex items-end justify-between gap-4">
-          <h2 className="font-serif text-[2.2rem] leading-none text-ink">
-            More from the <span className="italic text-gold">archive.</span>
-          </h2>
-          <Link href="/shop" className="font-mono text-[0.74rem] uppercase tracking-[0.14em] text-ash hover:text-gold">
-            View all →
-          </Link>
-        </div>
-        <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {more.map((x, i) => (
-            <Rise key={x.slug} i={i}>
-              <ProductCard p={x} />
-            </Rise>
+      <section className="mt-28 border-t border-black/10 pt-12">
+        <h2 className="font-serif text-[1.75rem] text-ink">More pieces</h2>
+        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3">
+          {more.map((x) => (
+            <ProductCard key={x.slug} p={x} />
           ))}
         </div>
       </section>

@@ -15,13 +15,13 @@ export function EditorialGrid() {
 
   return (
     <section className="mx-auto max-w-7xl px-5 pt-24 sm:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-black/10 pb-6">
         <h2 className="text-balance font-serif text-[clamp(2rem,4vw,3.1rem)] leading-tight text-ink">
           Highest-selling <span className="italic text-gold">in-hand</span> pieces.
         </h2>
         <Link
           href="/shop"
-          className="whitespace-nowrap font-mono text-[0.75rem] uppercase tracking-[0.14em] text-ink/80 underline decoration-gold/40 underline-offset-4 hover:text-gold"
+          className="whitespace-nowrap font-mono text-[0.75rem] uppercase tracking-[0.14em] text-ink/80 underline decoration-black/35 underline-offset-4 hover:text-gold"
         >
           View full archive ({products.length}) →
         </Link>
@@ -33,7 +33,7 @@ export function EditorialGrid() {
         <Rise className="lg:col-span-7">
           <Link
             href={`/product/${heroPiece.slug}`}
-            className="group relative flex h-full min-h-[26rem] flex-col justify-end overflow-hidden rounded-[1.5rem] border border-white/12 bg-panel lg:min-h-[38rem]"
+            className="group relative flex h-full min-h-[26rem] flex-col justify-end overflow-hidden rounded-[1.5rem] border border-black/12 bg-panel lg:min-h-[38rem]"
           >
             <Img
               src={heroPiece.image}
@@ -42,21 +42,21 @@ export function EditorialGrid() {
               sizes="(min-width:1024px) 58vw, 100vw"
               className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
             />
-            <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-void via-void/40 to-transparent" />
+            <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
             <div className="absolute left-5 top-5 flex flex-wrap gap-2">
-              <span className="rounded-md bg-gold px-2.5 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-void">
+              <span className="rounded-md bg-ink px-2.5 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-void">
                 Most Liked · 1.3K+
               </span>
-              <span className="rounded-md bg-void/85 px-2.5 py-1 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink backdrop-blur-md">
+              <span className="rounded-md bg-white/90 px-2.5 py-1 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink backdrop-blur-md">
                 {heroPiece.sizes.join(" · ")}
               </span>
             </div>
             <div className="relative p-6 sm:p-8">
-              <h3 className="text-balance font-serif text-[2rem] leading-tight text-ink sm:text-[2.5rem]">{heroPiece.name}</h3>
-              <p className="mt-2 max-w-[44ch] text-pretty text-small text-ink/80">{heroPiece.note}</p>
-              <div className="mt-5 flex items-center justify-between gap-4 border-t border-white/15 pt-4">
-                <span className="font-mono text-lead font-bold tabular-nums text-ink">{taka(heroPiece.price)}</span>
-                <span className="inline-flex items-center gap-2 whitespace-nowrap font-mono text-[0.74rem] uppercase tracking-[0.12em] text-gold">
+              <h3 className="text-balance font-serif text-[2rem] leading-tight text-white sm:text-[2.5rem]">{heroPiece.name}</h3>
+              <p className="mt-2 max-w-[44ch] text-pretty text-small text-white/85">{heroPiece.note}</p>
+              <div className="mt-5 flex items-center justify-between gap-4 border-t border-white/20 pt-4">
+                <span className="font-mono text-lead font-bold tabular-nums text-white">{taka(heroPiece.price)}</span>
+                <span className="inline-flex items-center gap-2 whitespace-nowrap font-mono text-[0.74rem] uppercase tracking-[0.12em] text-white">
                   Inspect &amp; Preorder →
                 </span>
               </div>
@@ -70,7 +70,7 @@ export function EditorialGrid() {
             <Rise key={item.slug} i={idx + 1}>
               <Link
                 href={`/product/${item.slug}`}
-                className="group grid h-full grid-cols-[0.88fr_1.12fr] overflow-hidden rounded-[1.25rem] border border-white/12 bg-panel transition-colors hover:border-gold/40"
+                className="group grid h-full grid-cols-[0.88fr_1.12fr] overflow-hidden rounded-[1.25rem] border border-black/12 bg-panel transition-colors hover:border-black/25"
               >
                 <div className="relative min-h-[14rem] overflow-hidden bg-raise">
                   <Img
@@ -86,7 +86,7 @@ export function EditorialGrid() {
                     <h3 className="text-balance text-lead font-semibold leading-snug text-ink group-hover:text-gold">{item.name}</h3>
                     <p className="mt-2 line-clamp-2 text-pretty text-[0.82rem] text-ash">{item.note}</p>
                   </div>
-                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3">
+                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-black/10 pt-3">
                     <span className="font-mono text-small font-bold tabular-nums text-ink">{taka(item.price)}</span>
                     <span className="whitespace-nowrap font-mono text-[0.7rem] uppercase tracking-[0.1em] text-gold">
                       Preorder →

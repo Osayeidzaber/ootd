@@ -31,7 +31,7 @@ export function CrossBorderSteps() {
     <section id="preorder" className="mx-auto max-w-7xl scroll-mt-24 px-5 pt-28 sm:px-6">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-start">
         {/* Left boarding-pass summary & flattened delivery estimator (no nested bordered card) */}
-        <div className="rounded-[1.5rem] border border-white/12 bg-panel p-6 sm:p-8">
+        <div className="rounded-[1.5rem] border border-black/12 bg-panel p-6 sm:p-8">
           <h2 className="text-balance font-serif text-[2.2rem] leading-[1.06] text-ink sm:text-[2.6rem]">
             How cross-border <span className="italic text-gold">preorder</span> works.
           </h2>
@@ -40,7 +40,7 @@ export function CrossBorderSteps() {
           </p>
 
           {/* Flattened BD delivery estimator separated by dashed boarding-pass hairline */}
-          <div className="mt-6 border-t border-dashed border-white/15 pt-5">
+          <div className="mt-6 border-t border-dashed border-black/15 pt-5">
             <div className="flex items-center justify-between font-mono text-[0.72rem] uppercase tracking-[0.14em]">
               <span className="text-gold">Estimate BD Delivery</span>
               <span className="text-ash">GLOBAL ✈ DAC</span>
@@ -79,7 +79,7 @@ export function CrossBorderSteps() {
                 <dt className="text-ash">Local courier after landing</dt>
                 <dd className="text-ink">{zone === "dhaka" ? "1–2 days" : "2–4 days"}</dd>
               </div>
-              <div className="flex justify-between border-t border-white/10 pt-2">
+              <div className="flex justify-between border-t border-black/10 pt-2">
                 <dt className="text-ash">Delivery charge</dt>
                 <dd className="font-semibold text-gold">{zone === "dhaka" ? "৳80" : "৳150"}</dd>
               </div>
@@ -90,7 +90,7 @@ export function CrossBorderSteps() {
             href={IG_DM}
             target="_blank"
             rel="noreferrer"
-            className="press mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3.5 text-center font-mono text-[0.74rem] font-semibold uppercase tracking-[0.1em] text-gold hover:bg-gold hover:text-void"
+            className="press mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-black/25 bg-black/5 px-4 py-3.5 text-center font-mono text-[0.74rem] font-semibold uppercase tracking-[0.1em] text-gold hover:bg-black/80 hover:text-void"
           >
             Ask about next flight batch ↗
           </a>
@@ -100,7 +100,7 @@ export function CrossBorderSteps() {
         <div className="space-y-4">
           {stages.map((s, i) => (
             <Rise key={s.code} i={i}>
-              <div className="rounded-[1.25rem] border border-white/10 bg-panel/80 p-6 transition-colors hover:border-gold/35 sm:p-7">
+              <div className="rounded-[1.25rem] border border-black/10 bg-panel/80 p-6 transition-colors hover:border-black/20 sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-gold">{s.code}</span>
                   <span className="rounded-md bg-void px-2.5 py-1 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ash">

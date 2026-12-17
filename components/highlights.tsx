@@ -132,7 +132,7 @@ export function HighlightsStrip() {
 
   return (
     <section id="highlights" className="mx-auto max-w-7xl scroll-mt-24 px-5 pt-16 sm:px-6">
-      <div className="rounded-2xl border border-white/10 bg-panel/75 p-6 sm:p-8">
+      <div className="rounded-2xl border border-black/10 bg-panel/75 p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div>
             <h2 className="text-balance font-serif text-[2rem] leading-tight text-ink sm:text-[2.4rem]">
@@ -184,7 +184,7 @@ export function HighlightsStrip() {
               animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: 0.25 } }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md overflow-hidden rounded-[1.5rem] border border-white/15 bg-panel shadow-deep"
+              className="relative w-full max-w-md overflow-hidden rounded-[1.5rem] border border-black/15 bg-panel shadow-deep"
             >
               {/* Progress bars with >=44px touch height (F9) */}
               <div className="flex gap-1.5 px-5 pt-1">
@@ -196,7 +196,7 @@ export function HighlightsStrip() {
                     onClick={() => setSlideIdx(idx)}
                     className="flex min-h-11 flex-1 items-center"
                   >
-                    <span className="block h-1 w-full overflow-hidden rounded-full bg-white/15">
+                    <span className="block h-1 w-full overflow-hidden rounded-full bg-black/12">
                       <span className={`block h-full rounded-full transition-all ${idx <= slideIdx ? "w-full bg-gold" : "w-0"}`} />
                     </span>
                   </button>
@@ -220,14 +220,14 @@ export function HighlightsStrip() {
                   type="button"
                   onClick={close}
                   aria-label="Close highlight"
-                  className="grid size-11 place-items-center rounded-xl bg-white/10 text-small text-ink hover:bg-white/20"
+                  className="grid size-11 place-items-center rounded-xl bg-black/8 text-small text-ink hover:bg-black/20"
                 >
                   ✕
                 </button>
               </div>
 
               {slide.image && (
-                <div className="relative mx-5 aspect-[4/3] overflow-hidden rounded-2xl border border-white/10">
+                <div className="relative mx-5 aspect-[4/3] overflow-hidden rounded-2xl border border-black/10">
                   <Image src={slide.image} alt="" fill sizes="400px" className="object-cover" />
                   <span className="absolute left-3 top-3 rounded bg-void/85 px-2.5 py-1 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-gold backdrop-blur-md">
                     {slide.eyebrow}
@@ -240,20 +240,20 @@ export function HighlightsStrip() {
                 <p className="mt-2.5 text-pretty text-small text-ink/75">{slide.body}</p>
                 <p className="mt-4 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ash">{slide.meta}</p>
 
-                <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+                <div className="mt-6 flex items-center justify-between gap-3 border-t border-black/10 pt-4">
                   <div className="flex gap-2">
                     <button
                       type="button"
                       disabled={slideIdx === 0}
                       onClick={() => setSlideIdx((i) => Math.max(0, i - 1))}
-                      className="min-h-11 rounded-xl border border-white/15 px-3.5 py-2 font-mono text-[0.74rem] disabled:opacity-35 hover:border-gold/50"
+                      className="min-h-11 rounded-xl border border-black/15 px-3.5 py-2 font-mono text-[0.74rem] disabled:opacity-35 hover:border-black/30"
                     >
                       ← Prev
                     </button>
                     <button
                       type="button"
                       onClick={() => (slideIdx < active.slides.length - 1 ? setSlideIdx((i) => i + 1) : close())}
-                      className="min-h-11 rounded-xl border border-white/15 px-3.5 py-2 font-mono text-[0.74rem] hover:border-gold/50"
+                      className="min-h-11 rounded-xl border border-black/15 px-3.5 py-2 font-mono text-[0.74rem] hover:border-black/30"
                     >
                       {slideIdx < active.slides.length - 1 ? "Next →" : "Done"}
                     </button>
@@ -265,7 +265,7 @@ export function HighlightsStrip() {
                         href={slide.ctaHref}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex min-h-11 items-center rounded-xl bg-ink px-4 py-2 font-mono text-[0.74rem] font-semibold uppercase tracking-[0.1em] text-void hover:bg-gold"
+                        className="inline-flex min-h-11 items-center rounded-xl bg-ink px-4 py-2 font-mono text-[0.74rem] font-semibold uppercase tracking-[0.1em] text-void hover:bg-black/80"
                       >
                         {slide.ctaLabel}
                       </a>
@@ -273,7 +273,7 @@ export function HighlightsStrip() {
                       <Link
                         href={slide.ctaHref}
                         onClick={close}
-                        className="inline-flex min-h-11 items-center rounded-xl bg-ink px-4 py-2 font-mono text-[0.74rem] font-semibold uppercase tracking-[0.1em] text-void hover:bg-gold"
+                        className="inline-flex min-h-11 items-center rounded-xl bg-ink px-4 py-2 font-mono text-[0.74rem] font-semibold uppercase tracking-[0.1em] text-void hover:bg-black/80"
                       >
                         {slide.ctaLabel}
                       </Link>
@@ -283,7 +283,7 @@ export function HighlightsStrip() {
                       href={IG_DM}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex min-h-11 items-center rounded-xl bg-ink px-4 py-2 font-mono text-[0.74rem] font-semibold uppercase tracking-[0.1em] text-void hover:bg-gold"
+                      className="inline-flex min-h-11 items-center rounded-xl bg-ink px-4 py-2 font-mono text-[0.74rem] font-semibold uppercase tracking-[0.1em] text-void hover:bg-black/80"
                     >
                       DM us ↗
                     </a>
