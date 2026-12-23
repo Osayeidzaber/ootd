@@ -16,7 +16,7 @@ export function EditorialGrid() {
   return (
     <section className="mx-auto max-w-7xl px-5 pt-24 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-black/10 pb-6">
-        <h2 className="text-balance font-serif text-[clamp(2rem,4vw,3.1rem)] leading-tight text-ink">
+        <h2 className="text-balance font-display text-[clamp(2rem,4vw,3.1rem)] leading-tight text-ink">
           Highest-selling <span className="italic text-gold">in-hand</span> pieces.
         </h2>
         <Link
@@ -52,7 +52,7 @@ export function EditorialGrid() {
               </span>
             </div>
             <div className="relative p-6 sm:p-8">
-              <h3 className="text-balance font-serif text-[2rem] leading-tight text-white sm:text-[2.5rem]">{heroPiece.name}</h3>
+              <h3 className="text-balance font-display text-[2rem] leading-tight text-white sm:text-[2.5rem]">{heroPiece.name}</h3>
               <p className="mt-2 max-w-[44ch] text-pretty text-small text-white/85">{heroPiece.note}</p>
               <div className="mt-5 flex items-center justify-between gap-4 border-t border-white/20 pt-4">
                 <span className="font-mono text-lead font-bold tabular-nums text-white">{taka(heroPiece.price)}</span>

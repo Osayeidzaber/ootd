@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
 /* OOTD Cross Borders — Crisp Gallery Paper, Studio White & Jet Ink Monochrome (matching @ootd.cross_borders) */
 @theme {
   --color-ink: #111111;
@@ -12,16 +14,16 @@
   --color-few: #c2410c;
 
   --font-sans: var(--f-sans), system-ui, sans-serif;
-  --font-serif: var(--f-serif), Georgia, serif;
+  --font-display: var(--f-display), Impact, sans-serif;
   --font-mono: var(--f-mono), ui-monospace, monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --text-display: clamp(2.6rem, 6.5vw, 5.75rem);
-  --text-display--line-height: 1.0;
-  --text-display--letter-spacing: -0.03em;
-  --text-title: clamp(1.75rem, 3.2vw, 2.75rem);
-  --text-title--line-height: 1.06;
-  --text-title--letter-spacing: -0.025em;
+  --text-display: clamp(2.75rem, 4.6vw, 4.75rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.02em;
+  --text-title: clamp(2rem, 2.8vw, 2.75rem);
+  --text-title--line-height: 0.96;
+  --text-title--letter-spacing: -0.015em;
   --text-lead: 1.125rem;
   --text-lead--line-height: 1.5;
   --text-body: 1rem;
@@ -73,6 +75,50 @@ img { -webkit-user-drag: none; }
 
 .shadow-deep { box-shadow: 0 28px 64px -30px rgba(17, 17, 17, 0.18), 0 4px 16px -6px rgba(17, 17, 17, 0.08); }
 .shadow-deep-sm { box-shadow: 0 8px 24px -12px rgba(17, 17, 17, 0.14); }
+
+@utility shell {
+  width: 100%;
+  max-width: 120rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3vw, 3rem);
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+@layer components {
+  .font-display { text-transform: uppercase; text-wrap: balance; }
+}
+
+/* Page changes: old page leaves fast, new page rises, the tapped photo grows into the product page */
+@keyframes page-rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes page-leave { to { opacity: 0; } }
+::view-transition { pointer-events: none; }
+::view-transition-old(.page-exit) { animation: page-leave 140ms ease-out both; }
+::view-transition-new(.page-enter) { animation: page-rise 480ms var(--ease-out) 80ms both; }
+::view-transition-group(.morph) { animation-duration: 520ms; animation-timing-function: var(--ease-out); }
+::view-transition-old(.morph), ::view-transition-new(.morph) { height: 100%; object-fit: cover; }
+::view-transition-group(site-header) { animation: none; z-index: 100; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+
+/* Header slides away going down, returns going up; the shop filter bar follows it */
+.site-header { view-transition-name: site-header; transition: transform 320ms var(--ease-out); }
+.under-header { transition: top 320ms var(--ease-out); }
+[data-nav="hidden"] .site-header:not(:focus-within) { transform: translateY(-101%); }
+[data-nav="hidden"] .under-header { top: 0; }
+
+/* The page steps aside for the bag */
+main { transition: transform 500ms var(--ease-out); }
+body:has([data-bag-panel="open"]) main { transform: translateX(-3rem); }
+
+.on-ink :focus-visible { outline-color: #f5f4f0; }
+
+@keyframes title-in { from { clip-path: inset(0 0 100% 0); transform: translateY(24%); } to { clip-path: inset(-5% -5% -5% -5%); transform: none; } }
+.hero-title { animation: title-in 900ms var(--ease-out) both; }
+@keyframes photo-in { from { opacity: 0; } }
+.hero-photo { animation: photo-in 900ms var(--ease-out); }
+
 
 @utility glass {
   background: rgba(255, 255, 255, 0.82);
@@ -134,5 +180,6 @@ img { -webkit-user-drag: none; }
 @keyframes sheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
 
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   *, *::before, *::after { transition-duration: 1ms !important; animation: none !important; }
 }

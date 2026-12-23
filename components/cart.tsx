@@ -14,6 +14,8 @@ type Cart = {
   removedCount: number;
   clear: () => void;
   ready: boolean;
+  bagOpen: boolean;
+  setBagOpen: (open: boolean) => void;
 };
 
 const STORAGE_KEY = "ootd-cart";
@@ -40,6 +42,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [lines, setLines] = useState<Line[]>([]);
   const [removedStack, setRemovedStack] = useState<Removed[]>([]);
   const [ready, setReady] = useState(false);
+  const [bagOpen, setBagOpen] = useState(false);
 
   useEffect(() => {
     setLines(safeRead());
@@ -72,6 +75,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         removed: removedStack[0] ?? null,
         removedCount: removedStack.length,
         ready,
+        bagOpen,
+        setBagOpen,
         add: (l) => {
           const i = lines.findIndex((x) => x.slug === l.slug && x.size === l.size && x.variant === l.variant);
           save(i < 0 ? [...lines, l] : lines.map((x, j) => (j === i ? { ...x, qty: x.qty + l.qty } : x)));

@@ -1,90 +1,35 @@
 import Link from "next/link";
 import Image from "next/image";
-import { products, taka } from "@/lib/products";
+import { bySlug, products, taka } from "@/lib/products";
 import { Hero } from "@/components/hero";
 import { ProductCard } from "@/components/product-card";
 import { Departments } from "@/components/departments";
 import { InstaGrid } from "@/components/insta-grid";
-import { Img } from "@/components/img";
-import { Glare, Heading, Rise, Velocity } from "@/components/motion";
-import { IG, IG_DM, IG_EXTRAS } from "@/components/chrome";
+import { Heading, Rise, Wipe } from "@/components/motion";
+import { IG_DM } from "@/components/chrome";
+
+const steps = [
+  ["Pick your piece and size", "Every piece has its own size chart. Add what you want to your bag."],
+  ["Send us your order slip", "Checkout writes the slip for you. Send it on Instagram and we confirm the terms for that batch."],
+  ["We fly it to Dhaka", "Allow 14–21 days for sourcing and air freight, then a courier brings it to your door."],
+];
 
 export default function Home() {
-  const leadA = products.find((p) => p.slug === "accordion-woolen-trouser")!;
-  const leadB = products.find((p) => p.slug === "cortiez-embroidered-denim")!;
-  const grid = products.filter((p) => p.slug !== leadA.slug && p.slug !== leadB.slug).slice(0, 6);
+  const feature = bySlug("pleated-gray-striped-trouser")!;
+  const fresh = products.filter((p) => p.isNew).slice(0, 4);
+  const rest = products.filter((p) => !p.isNew).slice(0, 4);
 
   return (
     <>
       <Hero />
-
-      {/* Kinetic React Bits ScrollVelocity ribbon */}
-      <Velocity rows={["OUTFIT OF THE DAY · CROSS BORDERS · ESTD 2023 ·", "WORLDWIDE PREORDER · DHAKA · @OOTD.CROSS_BORDERS ·"]} />
-
-      {/* Compact 4-column Category Strip */}
       <Departments />
 
-      {/* Asymmetric 7/5 Editorial Feature + 6-Piece Archive Grid */}
-      <section className="mx-auto max-w-6xl px-5 pt-20 sm:px-6">
-        <div className="flex items-baseline justify-between gap-4 border-b border-black/10 pb-4">
-          <h2 className="font-serif text-[clamp(1.85rem,3.4vw,2.75rem)] tracking-[-0.02em] text-ink">
-            <Heading text="Archive" />
-          </h2>
-          <Link href="/shop" className="font-mono text-[0.74rem] uppercase tracking-[0.12em] text-ash hover:text-ink">
-            All {products.length} pieces →
-          </Link>
-        </div>
-
-        <div className="mt-8 grid gap-5 lg:grid-cols-12">
-          <Rise className="lg:col-span-7">
-            <Link href={`/product/${leadA.slug}`} className="group block h-full">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-black/10 bg-panel lg:aspect-auto lg:h-[32rem]">
-                <Glare>
-                  <div className="relative size-full">
-                    <Img
-                      src={leadA.image}
-                      alt={leadA.name}
-                      fill
-                      sizes="(min-width:1024px) 56vw, 100vw"
-                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-                    />
-                    <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-                    <div className="absolute inset-x-6 bottom-6 flex items-baseline justify-between gap-4 text-white">
-                      <h3 className="font-serif text-[1.75rem] leading-tight sm:text-[2.15rem]">{leadA.name}</h3>
-                      <span className="shrink-0 font-mono text-body tabular-nums">{taka(leadA.price)}</span>
-                    </div>
-                  </div>
-                </Glare>
-              </div>
-            </Link>
-          </Rise>
-
-          <Rise i={1} className="lg:col-span-5">
-            <Link href={`/product/${leadB.slug}`} className="group block h-full">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-black/10 bg-panel lg:aspect-auto lg:h-[32rem]">
-                <Glare>
-                  <div className="relative size-full">
-                    <Img
-                      src={leadB.image}
-                      alt={leadB.name}
-                      fill
-                      sizes="(min-width:1024px) 40vw, 100vw"
-                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-                    />
-                    <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-                    <div className="absolute inset-x-6 bottom-6 flex items-baseline justify-between gap-4 text-white">
-                      <h3 className="font-serif text-[1.6rem] leading-tight sm:text-[1.95rem]">{leadB.name}</h3>
-                      <span className="shrink-0 font-mono text-body tabular-nums">{taka(leadB.price)}</span>
-                    </div>
-                  </div>
-                </Glare>
-              </div>
-            </Link>
-          </Rise>
-        </div>
-
-        <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3">
-          {grid.map((p, i) => (
+      <section className="shell pt-14 md:pt-20">
+        <h2 className="font-display text-title">
+          <Heading text="New in" />
+        </h2>
+        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 md:gap-x-5 lg:grid-cols-4">
+          {fresh.map((p, i) => (
             <Rise key={p.slug} i={i}>
               <ProductCard p={p} />
             </Rise>
@@ -92,70 +37,83 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Dedicated @ootd.cross_borders Instagram Feed Grid */}
-      <InstaGrid />
-
-      {/* Tight Preorder & Instagram Card with animated buttons (no Magnet) */}
-      <section id="preorder" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-20 sm:px-6">
-        <div className="grid gap-10 rounded-2xl border border-black/10 bg-panel p-7 shadow-deep-sm sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-14">
-          <div>
-            <h2 className="font-serif text-[clamp(1.85rem,3.4vw,2.6rem)] leading-tight tracking-[-0.02em] text-ink">
-              <Heading text="Preorder, straight to BD." />
-            </h2>
-            <ol className="mt-6 space-y-3.5 text-small text-ink">
-              <li className="flex items-baseline gap-4">
-                <span className="font-mono text-ash">01</span>
-                <span>Pick piece &amp; size, then generate your order slip.</span>
-              </li>
-              <li className="flex items-baseline gap-4">
-                <span className="font-mono text-ash">02</span>
-                <span>Send slip to @ootd.cross_borders on IG DM for batch terms.</span>
-              </li>
-              <li className="flex items-baseline gap-4">
-                <span className="font-mono text-ash">03</span>
-                <span>14–21 days air transit · ৳80 Dhaka / ৳150 nationwide.</span>
-              </li>
-            </ol>
-            <Link
-              href="/preorder"
-              className="btn-outline mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-black/15 px-5 py-2 text-small text-ink"
-            >
-              Full preorder &amp; sizing guide →
-            </Link>
+      <section className="on-ink mt-14 grid bg-ink text-void md:mt-20 lg:grid-cols-2">
+        <Wipe className="relative aspect-[4/5] lg:aspect-auto lg:min-h-[34rem]">
+          <div className="relative size-full bg-white">
+            <Image src={feature.image} alt={feature.name} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-top" />
           </div>
-
-          <div className="flex flex-col gap-3 border-t border-black/10 pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-            <Image src="/brand/logo-mark.png" alt="OOTD" width={88} height={36} className="mb-2 h-7 w-auto object-contain" />
-            <a
-              href={IG}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-slide group inline-flex min-h-11 w-full items-center justify-between rounded-full bg-ink px-5 py-2.5 text-small font-medium text-void"
-            >
-              <span>@ootd.cross_borders</span>
-              <span className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
-            </a>
-            <div className="grid grid-cols-2 gap-2.5">
-              <a
-                href={IG_EXTRAS}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-outline inline-flex min-h-11 items-center justify-center rounded-full border border-black/15 px-4 py-2.5 text-small text-ink"
-              >
-                @ootd.extrass_ ↗
-              </a>
-              <a
-                href={IG_DM}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-outline inline-flex min-h-11 items-center justify-center rounded-full border border-black/15 px-4 py-2.5 text-small text-ink"
-              >
-                DM sizing ↗
-              </a>
+        </Wipe>
+        <div className="flex flex-col justify-between gap-8 px-[clamp(1.25rem,4vw,4rem)] py-10 lg:py-14">
+          <h2 className="font-display text-title">
+            <Heading text="Pinstripe, cut very wide." />
+          </h2>
+          <div>
+            <p className="max-w-[46ch] text-pretty text-body text-void/75">{feature.note}</p>
+            <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-white/20 pt-5">
+              {feature.fit.map(([k, v]) => (
+                <div key={k}>
+                  <dt className="text-small text-void/65">{k}</dt>
+                  <dd className="mt-1 text-body font-medium">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-9 flex flex-wrap items-center gap-6">
+              <Link href={`/product/${feature.slug}`} className="press inline-flex min-h-12 items-center whitespace-nowrap rounded-full bg-void px-8 text-body font-semibold text-ink hover:bg-white">
+                Choose your size
+              </Link>
+              <p className="text-lead font-semibold tabular-nums">{taka(feature.price)}</p>
             </div>
           </div>
         </div>
       </section>
+
+      <section className="shell pt-14 md:pt-20">
+        <div className="flex items-end justify-between gap-4">
+          <h2 className="font-display text-title">
+            <Heading text="Leather, boots and denim" />
+          </h2>
+          <Link href="/shop" className="inline-flex min-h-11 shrink-0 items-center text-body font-medium underline underline-offset-4">
+            Shop all {products.length}
+          </Link>
+        </div>
+        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 md:gap-x-5 lg:grid-cols-4">
+          {rest.map((p, i) => (
+            <Rise key={p.slug} i={i}>
+              <ProductCard p={p} />
+            </Rise>
+          ))}
+        </div>
+      </section>
+
+      <section id="preorder" className="mt-14 scroll-mt-16 bg-raise py-12 md:mt-20 md:py-16">
+        <div className="shell">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2 className="max-w-[16ch] font-display text-title">
+              <Heading text="How your preorder gets here" />
+            </h2>
+            <a
+              href={IG_DM}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-outline inline-flex min-h-12 items-center whitespace-nowrap rounded-full border border-black/25 px-6 text-body font-medium"
+            >
+              Ask us on Instagram
+            </a>
+          </div>
+          <ol className="mt-8 grid gap-8 md:grid-cols-3 md:gap-8">
+            {steps.map(([title, body], i) => (
+              <li key={title}>
+                <Rise i={i}>
+                  <h3 className="max-w-[14ch] font-display text-[1.75rem] leading-none">{title}</h3>
+                  <p className="mt-3 max-w-[38ch] text-pretty text-body text-ash">{body}</p>
+                </Rise>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <InstaGrid />
     </>
   );
 }

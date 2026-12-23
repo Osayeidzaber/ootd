@@ -131,11 +131,11 @@ export function HighlightsStrip() {
   };
 
   return (
-    <section id="highlights" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-16 sm:px-6">
+    <section id="highlights" className="shell scroll-mt-24 pt-16">
       <div className="rounded-2xl border border-black/10 bg-panel/75 p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div>
-            <h2 className="text-balance font-serif text-[2rem] leading-tight text-ink sm:text-[2.4rem]">
+            <h2 className="text-balance font-display text-[2rem] leading-tight text-ink sm:text-[2.4rem]">
               Highlights from <span className="italic text-gold">@ootd.cross_borders</span>.
             </h2>
             <p className="mt-2 font-mono text-[0.74rem] uppercase tracking-[0.14em] text-ash">
@@ -236,7 +236,7 @@ export function HighlightsStrip() {
               )}
 
               <div className="p-5">
-                <h3 className="text-balance font-serif text-[1.65rem] leading-snug text-ink">{slide.headline}</h3>
+                <h3 className="text-balance font-display text-[1.65rem] leading-snug text-ink">{slide.headline}</h3>
                 <p className="mt-2.5 text-pretty text-small text-ink/75">{slide.body}</p>
                 <p className="mt-4 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ash">{slide.meta}</p>
 

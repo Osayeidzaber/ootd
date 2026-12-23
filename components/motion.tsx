@@ -2,10 +2,8 @@
 import { motion } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
 import SplitText from "./rb/SplitText";
-import ScrollVelocity from "./rb/ScrollVelocity";
 import CountUpRB from "./rb/CountUp";
 import ClickSpark from "./rb/ClickSpark";
-import GlareHover from "./rb/GlareHover";
 
 export const READY = "ootd:ready";
 declare global {
@@ -26,26 +24,6 @@ export function useReady() {
     return () => removeEventListener(READY, on);
   }, []);
   return ready;
-}
-
-/** Hero display headline: characters rise smoothly out of a mask (React Bits SplitText). */
-export function Title({ text, className = "", align = "left" }: { text: string; className?: string; align?: "left" | "center" }) {
-  return (
-    <SplitText
-      text={text}
-      tag="h1"
-      splitType="chars"
-      mask
-      trigger="load"
-      delay={35}
-      duration={0.85}
-      ease="expo.out"
-      from={{ yPercent: 108 }}
-      to={{ yPercent: 0 }}
-      textAlign={align}
-      className={className}
-    />
-  );
 }
 
 /** Section heading: words rise out of a mask as it scrolls into view. */
@@ -87,23 +65,18 @@ export function Rise({ children, i = 0, className }: { children: ReactNode; i?: 
   );
 }
 
-/** Kinetic ink + outline band that accelerates with scroll (React Bits ScrollVelocity). */
-export function Velocity({ rows }: { rows: string[] }) {
+/** Image panel uncovered by a wipe from the bottom, once, as it scrolls into view. */
+export function Wipe({ children, i = 0, className }: { children: ReactNode; i?: number; className?: string }) {
   return (
-    <div className="border-y border-black/10 bg-panel py-4 text-ink" aria-label={rows.join(", ")}>
-      <div aria-hidden>
-        <ScrollVelocity
-          texts={rows}
-          velocity={48}
-          numCopies={4}
-          pauseOnHover
-          outlineAlternate
-          fadeEdges
-          className="px-4 font-serif text-[clamp(2rem,5.5vw,4.25rem)] uppercase tracking-[-0.02em]"
-          scrollerClassName="scroller"
-        />
-      </div>
-    </div>
+    <motion.div className={className} initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.15 }}>
+      <motion.div
+        className="size-full"
+        variants={{ hidden: { clipPath: "inset(100% 0% 0% 0%)" }, shown: { clipPath: "inset(0% 0% 0% 0%)" } }}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: i * 0.08 }}
+      >
+        {children}
+      </motion.div>
+    </motion.div>
   );
 }
 
@@ -113,25 +86,5 @@ export function Sparks({ children }: { children: ReactNode }) {
     <ClickSpark sparkColor="#111111" sparkSize={7} sparkRadius={14} sparkCount={6} duration={320}>
       {children}
     </ClickSpark>
-  );
-}
-
-/** Subtle editorial sheen sweep on hover (React Bits GlareHover). */
-export function Glare({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return (
-    <GlareHover
-      width="100%"
-      height="100%"
-      background="transparent"
-      borderRadius="inherit"
-      borderColor="transparent"
-      glareColor="#ffffff"
-      glareOpacity={0.26}
-      glareSize={260}
-      transitionDuration={600}
-      className={className}
-    >
-      {children}
-    </GlareHover>
   );
 }

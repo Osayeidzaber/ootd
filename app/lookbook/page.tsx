@@ -1,73 +1,95 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { Img } from "@/components/img";
-import { Glare, Heading, Rise, Velocity } from "@/components/motion";
-import { IG } from "@/components/chrome";
-import { InstaGrid } from "@/components/insta-grid";
-import { products, taka } from "@/lib/products";
+"use client";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { categories, products, taka } from "@/lib/products";
+import { QuickView } from "@/components/quick-view";
+import { IG, IG_EXTRAS } from "@/components/chrome";
 
-export const metadata: Metadata = { title: "Lookbook — OOTD Cross Borders" };
+const filters = ["All", ...categories];
+const ease = [0.16, 1, 0.3, 1] as const;
 
-const heights = ["aspect-[3/4]", "aspect-[4/5]", "aspect-[2/3]", "aspect-square"];
+export default function LookbookPage() {
+  const [filter, setFilter] = useState("All");
+  const list = filter === "All" ? products : products.filter((p) => p.category === filter);
 
-export default function Lookbook() {
   return (
-    <>
-      <section className="mx-auto max-w-6xl px-5 pt-12 sm:px-6 md:pt-16">
-        <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-ash">Lookbook · Vol. 03</p>
-        <h1 className="mt-2 font-serif text-[clamp(2.6rem,6vw,4.5rem)] leading-[0.95] tracking-[-0.02em] text-ink">
-          <Heading text="Worn across borders." />
-        </h1>
-        <p className="mt-4 max-w-[52ch] text-pretty text-body text-ink/75">
-          Every frame from the feed, in one place. Tap a look to see sizing and preorder it.
-        </p>
-      </section>
-
-      <div className="mt-10">
-        <Velocity rows={["LOOKBOOK · OUTFIT OF THE DAY ·", "SHOT IN DHAKA · SOURCED WORLDWIDE ·"]} />
-      </div>
-
-      <section className="mx-auto max-w-6xl px-5 pt-12 sm:px-6">
-        <div className="columns-2 gap-3 sm:gap-4 lg:columns-3">
-          {products.map((p, i) => (
-            <Rise key={p.slug} i={i % 3} className="mb-3 break-inside-avoid sm:mb-4">
-              <Link href={`/product/${p.slug}`} className="group block">
-                <div className={`relative ${heights[i % heights.length]} overflow-hidden rounded-2xl border border-black/10 bg-panel`}>
-                  <Glare>
-                    <div className="relative size-full">
-                      <Img
-                        src={p.image}
-                        alt={p.name}
-                        fill
-                        sizes="(min-width:1024px) 33vw, 50vw"
-                        style={p.pos ? { objectPosition: p.pos } : undefined}
-                        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
-                      />
-                      <div className="absolute inset-x-0 bottom-0 translate-y-3 bg-gradient-to-t from-black/75 to-transparent p-4 pt-12 text-white opacity-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:opacity-100">
-                        <p className="text-small font-medium leading-snug">{p.name}</p>
-                        <p className="mt-1 font-mono text-[0.72rem] text-white/80">{taka(p.price)}</p>
-                      </div>
-                    </div>
-                  </Glare>
-                </div>
-              </Link>
-            </Rise>
-          ))}
+    <section className="shell pb-20 pt-12 md:pt-16">
+      <div className="flex flex-col justify-between gap-6 border-b border-black/10 pb-8 md:flex-row md:items-end">
+        <div>
+          <h1 className="hero-title font-display text-display text-ink">Lookbook</h1>
         </div>
-        <div className="mt-10 flex justify-center">
+        <div className="flex flex-wrap gap-2.5">
           <a
             href={IG}
             target="_blank"
             rel="noreferrer"
-            className="btn-slide group inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-7 py-3 text-small font-medium text-void"
+            className="btn-slide group inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-small font-medium text-void"
           >
-            <span>More looks on Instagram</span>
-            <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+            <span>@ootd.cross_borders</span>
+            <span className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+          </a>
+          <a
+            href={IG_EXTRAS}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-outline inline-flex min-h-11 items-center rounded-full border border-black/15 bg-panel px-5 py-2.5 text-small text-ink"
+          >
+            @ootd.extrass_ ↗
           </a>
         </div>
-      </section>
+      </div>
 
-      <InstaGrid />
-    </>
+
+      {/* Animated layoutId filter pill bar */}
+      <div role="tablist" aria-label="Filter lookbook" className="mt-6 flex flex-wrap gap-2">
+        {filters.map((f) => {
+          const active = filter === f;
+          return (
+            <button
+              key={f}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setFilter(f)}
+              className={`relative min-h-11 rounded-full px-4 py-2 text-small transition-colors ${
+                active ? "text-void" : "text-ash hover:text-ink"
+              }`}
+            >
+              {active && (
+                <motion.span
+                  layoutId="lookbook-pill"
+                  transition={{ duration: 0.3, ease }}
+                  className="absolute inset-0 rounded-full bg-ink"
+                />
+              )}
+              <span className="relative z-10">{f}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Animated editorial lookbook grid */}
+      <motion.div layout className="mt-8 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+        <AnimatePresence mode="popLayout" initial={false}>
+          {list.map((p, i) => (
+            <motion.div
+              key={p.slug}
+              layout
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0, transition: { duration: 0.35, ease, delay: Math.min(i, 6) * 0.04 } }}
+              exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.16 } }}
+              transition={{ layout: { duration: 0.32, ease } }}
+            >
+              <QuickView p={p}>
+                <span className="flex items-baseline justify-between gap-3 px-3 py-3">
+                  <span className="truncate text-small font-medium">{p.name}</span>
+                  <span className="shrink-0 text-small tabular-nums">{taka(p.price)}</span>
+                </span>
+              </QuickView>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
+    </section>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
 import { categories, products } from "@/lib/products";
 import { ProductCard } from "./product-card";
 import { Dropdown, itemClass } from "./dropdown";
@@ -8,30 +9,23 @@ import { Dropdown, itemClass } from "./dropdown";
 const tabs: string[] = ["All", ...categories];
 const sorts = { featured: "Featured", low: "Price: low → high", high: "Price: high → low" } as const;
 type Sort = keyof typeof sorts;
+const ease = [0.16, 1, 0.3, 1] as const;
 
-export function Shop({ initial = "All" }: { initial?: string }) {
-  const router = useRouter();
-  const [tab, setTab] = useState(tabs.includes(initial) ? initial : "All");
-  const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<Sort>("featured");
-
-  useEffect(() => {
-    const sp = new URLSearchParams(window.location.search);
-    const c = sp.get("c");
-    const q = sp.get("q");
-    const s = sp.get("s") as Sort | null;
-    if (c && tabs.includes(c)) setTab(c);
-    if (q) setQuery(q);
-    if (s && s in sorts) setSort(s);
-  }, []);
+export function Shop({ initialQuery = "" }: { initialQuery?: string }) {
+  const params = useSearchParams();
+  const c = params.get("c") ?? "";
+  const sp = params.get("s") ?? "";
+  const tab = tabs.includes(c) ? c : "All";
+  const sort: Sort = sp in sorts ? (sp as Sort) : "featured";
+  const [query, setQuery] = useState(initialQuery);
 
   const sync = (nextTab: string, nextQ: string, nextSort: Sort) => {
-    const sp = new URLSearchParams();
-    if (nextTab !== "All") sp.set("c", nextTab);
-    if (nextQ.trim()) sp.set("q", nextQ.trim());
-    if (nextSort !== "featured") sp.set("s", nextSort);
-    const qs = sp.toString();
-    router.replace(qs ? `/shop?${qs}` : "/shop", { scroll: false });
+    const next = new URLSearchParams();
+    if (nextTab !== "All") next.set("c", nextTab);
+    if (nextQ.trim()) next.set("q", nextQ.trim());
+    if (nextSort !== "featured") next.set("s", nextSort);
+    const qs = next.toString();
+    window.history.replaceState(null, "", qs ? `/shop?${qs}` : "/shop");
   };
 
   const list = useMemo(() => {
@@ -45,13 +39,13 @@ export function Shop({ initial = "All" }: { initial?: string }) {
 
   return (
     <>
-      <div className="flex flex-col justify-between gap-6 border-b border-black/10 pb-6 md:flex-row md:items-end">
+      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <h1 className="font-serif text-[clamp(2.4rem,4.8vw,3.75rem)] leading-none text-ink">
-            {tab === "All" ? "Shop" : tab}
+          <h1 className="font-display text-display text-ink">
+            {tab === "All" ? "All pieces" : tab}
           </h1>
-          <p className="mt-2 text-small text-ash" aria-live="polite">
-            {list.length} {list.length === 1 ? "piece" : "pieces"} · preorder based
+          <p className="mt-3 text-body text-ash" aria-live="polite">
+            {list.length} {list.length === 1 ? "piece" : "pieces"} open for preorder
           </p>
         </div>
 
@@ -68,8 +62,8 @@ export function Shop({ initial = "All" }: { initial?: string }) {
                 setQuery(e.target.value);
                 sync(tab, e.target.value, sort);
               }}
-              placeholder="Search..."
-              className="min-h-11 w-full rounded-full border border-black/12 bg-panel px-4 py-2 text-small text-ink placeholder:text-ash focus:border-ink focus:outline-none sm:w-52"
+              placeholder="Search pieces"
+              className="min-h-11 w-full rounded-full border border-black/12 bg-panel px-4 py-2 text-small text-ink placeholder:text-ash focus:border-ink sm:w-64"
             />
           </div>
           <Dropdown
@@ -83,7 +77,6 @@ export function Shop({ initial = "All" }: { initial?: string }) {
                   key={s}
                   role="menuitem"
                   onClick={() => {
-                    setSort(s);
                     sync(tab, query, s);
                     close();
                   }}
@@ -97,8 +90,8 @@ export function Shop({ initial = "All" }: { initial?: string }) {
         </div>
       </div>
 
-      {/* Clean category pills */}
-      <div role="tablist" aria-label="Filter by category" className="mt-5 flex flex-wrap gap-2">
+      <div className="under-header sticky top-16 z-20 -mx-[clamp(1.25rem,3vw,3rem)] mt-8 border-y border-black/10 bg-void px-[clamp(1.25rem,3vw,3rem)] py-3">
+      <div role="tablist" aria-label="Filter by category" className="no-scrollbar flex gap-1 overflow-x-auto">
         {tabs.map((t) => {
           const active = tab === t;
           return (
@@ -108,24 +101,36 @@ export function Shop({ initial = "All" }: { initial?: string }) {
               role="tab"
               aria-selected={active}
               onClick={() => {
-                setTab(t);
                 sync(t, query, sort);
               }}
-              className={`press min-h-11 rounded-full border px-4 py-2 text-small transition-colors ${
-                active ? "border-ink bg-ink text-void" : "border-black/12 bg-panel text-ash hover:border-ink hover:text-ink"
-              }`}
+              className={`press relative min-h-11 shrink-0 rounded-full px-4 text-body font-medium transition-colors ${active ? "text-void" : "text-ash hover:text-ink"}`}
             >
-              {t}
+              {active && (
+                <motion.span layoutId="shop-pill" transition={{ duration: 0.35, ease }} className="absolute inset-0 rounded-full bg-ink" />
+              )}
+              <span className="relative">{t}</span>
             </button>
           );
         })}
       </div>
+      </div>
 
       <h2 className="sr-only">Products</h2>
-      <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3">
-        {list.map((p) => (
-          <ProductCard key={p.slug} p={p} />
-        ))}
+      <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-5 lg:grid-cols-3 xl:grid-cols-4">
+        <AnimatePresence mode="popLayout" initial={false}>
+          {list.map((p) => (
+            <motion.div
+              key={p.slug}
+              layout="position"
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, transition: { duration: 0.12 } }}
+              transition={{ duration: 0.4, ease }}
+            >
+              <ProductCard p={p} />
+            </motion.div>
+          ))}
+        </AnimatePresence>
       </div>
 
       {list.length === 0 && (
@@ -134,9 +139,7 @@ export function Shop({ initial = "All" }: { initial?: string }) {
           <button
             type="button"
             onClick={() => {
-              setTab("All");
               setQuery("");
-              setSort("featured");
               sync("All", "", "featured");
             }}
             className="press mt-4 min-h-11 rounded-full bg-ink px-5 py-2 text-small text-void"

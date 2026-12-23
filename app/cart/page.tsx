@@ -194,7 +194,7 @@ export default function CartPage() {
     return (
       <section className="mx-auto max-w-3xl px-5 pt-12 sm:px-6 md:pt-16">
         <div className="border-b border-black/10 pb-6">
-          <h1 className="font-serif text-[clamp(2.2rem,5vw,3.5rem)] leading-tight text-ink">
+          <h1 className="font-display text-[clamp(2.2rem,5vw,3.5rem)] leading-tight text-ink">
             Air-Cargo Order Slip <span className="italic text-gold">ready.</span>
           </h1>
           {Stepper}
@@ -313,9 +313,9 @@ export default function CartPage() {
   }
 
   return (
-    <section className="mx-auto max-w-6xl px-5 pt-12 sm:px-6 md:pt-16">
+    <section className="shell pt-12 md:pt-16">
       <div className="border-b border-black/10 pb-6">
-        <h1 className="font-serif text-[clamp(2.5rem,5vw,4rem)] leading-none text-ink">Preorder Bag</h1>
+        <h1 className="font-display text-display text-ink">Preorder Bag</h1>
         {Stepper}
       </div>
 
@@ -327,7 +327,7 @@ export default function CartPage() {
         </div>
       ) : items.length === 0 ? (
         <div className="mt-10 rounded-2xl border border-black/10 bg-panel p-12 text-center">
-          <p className="font-serif text-[1.8rem] text-ink">Your preorder bag is empty.</p>
+          <p className="font-display text-[1.8rem] text-ink">Your preorder bag is empty.</p>
           <p className="mt-2 text-small text-ash">Explore our latest cross-border drops to reserve your pieces.</p>
           <Link
             href="/shop"
@@ -343,17 +343,17 @@ export default function CartPage() {
         </div>
       ) : (
         <div className="mt-10 grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
-          <ul className="space-y-3">
+          <ul className="min-w-0 space-y-3">
             {items.map((x) => (
               <li key={`${x.slug}-${x.size}-${x.variant ?? ""}`} className="flex gap-4 rounded-2xl border border-black/10 bg-panel p-3.5">
-                <Link href={`/product/${x.slug}`} className="relative aspect-[3/4] w-24 shrink-0 overflow-hidden rounded-xl sm:w-28">
+                <Link href={`/product/${x.slug}`} className="relative aspect-[3/4] w-20 shrink-0 self-start overflow-hidden rounded-xl sm:w-28">
                   <Img src={x.p.image} alt={x.p.name} fill sizes="112px" className="object-cover" />
                 </Link>
                 <div className="flex min-w-0 flex-1 flex-col py-0.5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-gold">{x.p.category}</p>
-                      <Link href={`/product/${x.slug}`} className="mt-0.5 block truncate font-semibold text-ink hover:text-gold">
+                      <Link href={`/product/${x.slug}`} className="mt-0.5 block font-semibold leading-snug text-ink hover:text-gold">
                         {x.p.name}
                       </Link>
                       <p className="mt-0.5 font-mono text-[0.74rem] text-ash">
@@ -362,7 +362,7 @@ export default function CartPage() {
                     </div>
                     <p className="shrink-0 font-mono text-small font-bold tabular-nums text-ink">{taka(x.p.price * x.qty)}</p>
                   </div>
-                  <div className="mt-auto flex items-center justify-between gap-3 pt-3">
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 pt-3">
                     <div className="inline-flex items-center gap-1 rounded-xl border border-black/12 bg-void p-1 font-mono text-[0.8rem]">
                       <button
                         type="button"
@@ -409,7 +409,7 @@ export default function CartPage() {
           <form
             noValidate
             onSubmit={handleSubmit}
-            className="h-fit space-y-4 rounded-[1.5rem] border border-black/12 bg-panel p-6 lg:sticky lg:top-24"
+            className="h-fit min-w-0 space-y-4 rounded-[1.5rem] border border-black/12 bg-panel p-6 lg:sticky lg:top-24"
           >
             <div className="flex items-center justify-between border-b border-black/10 pb-3 font-mono text-[0.72rem] uppercase tracking-[0.14em]">
               <span className="text-gold">Preorder Dispatch Sheet</span>
