@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import { CartProvider } from "@/components/cart";
 import { Header, Footer } from "@/components/chrome";
+import { BagDrawer } from "@/components/bag-drawer";
 import { Preloader } from "@/components/preloader";
+import { Sparks } from "@/components/motion";
 import "./globals.css";
 
 const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--f-sans" });
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--f-serif" });
+const display = Sofia_Sans_Extra_Condensed({ subsets: ["latin"], weight: "800", variable: "--f-display" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--f-mono" });
 
 export const metadata: Metadata = {
@@ -22,7 +24,7 @@ export const viewport = { themeColor: "#f5f4f0" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`}>
       <body className="font-sans text-ink antialiased">
         <a
           href="#main-content"
@@ -30,12 +32,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <CartProvider>
-          <Preloader />
-          <Header />
-          <main id="main-content">{children}</main>
-          <Footer />
-        </CartProvider>
+        <Sparks>
+          <CartProvider>
+            <Preloader />
+            <Header />
+            <main id="main-content">{children}</main>
+            <Footer />
+            <BagDrawer />
+          </CartProvider>
+        </Sparks>
       </body>
     </html>
   );

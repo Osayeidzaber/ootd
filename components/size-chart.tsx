@@ -98,7 +98,7 @@ export function SizeChartButton({ product }: { product: Product }) {
             >
               <div className="flex items-start justify-between gap-4 border-b border-black/10 pb-4">
                 <div>
-                  <h3 id="size-chart-title" className="font-serif text-[1.75rem] leading-tight text-ink">
+                  <h3 id="size-chart-title" className="font-display text-[1.75rem] leading-tight text-ink">
                     {product.name}
                   </h3>
                   <p className="mt-1 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-gold">

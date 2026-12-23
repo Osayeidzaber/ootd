@@ -28,11 +28,11 @@ export function CrossBorderSteps() {
   const [zone, setZone] = useState<"dhaka" | "outside">("dhaka");
 
   return (
-    <section id="preorder" className="mx-auto max-w-7xl scroll-mt-24 px-5 pt-28 sm:px-6">
+    <section id="preorder" className="shell scroll-mt-24 pt-12">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-start">
         {/* Left boarding-pass summary & flattened delivery estimator (no nested bordered card) */}
         <div className="rounded-[1.5rem] border border-black/12 bg-panel p-6 sm:p-8">
-          <h2 className="text-balance font-serif text-[2.2rem] leading-[1.06] text-ink sm:text-[2.6rem]">
+          <h2 className="text-balance font-display text-[2.2rem] leading-[1.06] text-ink sm:text-[2.6rem]">
             How cross-border <span className="italic text-gold">preorder</span> works.
           </h2>
           <p className="mt-3 text-pretty text-small text-ink/75">
